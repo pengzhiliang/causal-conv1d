@@ -59,7 +59,7 @@ def _set_torch_deterministic(enabled: bool) -> bool:
 # @pytest.mark.parametrize('silu_activation', [True])
 @pytest.mark.parametrize("has_bias", [False, True])
 # @pytest.mark.parametrize('has_bias', [True])
-@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 6, 7, 8])
 # @pytest.mark.parametrize('width', [3])
 @pytest.mark.parametrize(
     "seqlen", [1, 2, 8, 16, 32, 64, 128, 129, 130, 151, 256, 372, 512, 784, 1024, 1134, 2048, 4096]
@@ -149,7 +149,7 @@ def test_causal_conv1d(dim, seqlen, width, has_bias, silu_activation, itype, cha
 # @pytest.mark.parametrize('has_cache_seqlens', [True])
 @pytest.mark.parametrize("seqlen", [1, 4, 5])
 # @pytest.mark.parametrize('seqlen', [4])
-@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 6, 7, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize("dim", [2048, 2048 + 16, 4096])
 # @pytest.mark.parametrize("dim", [2048])
@@ -196,7 +196,7 @@ def test_causal_conv1d_update(dim, width, seqlen, has_cache_seqlens, has_bias, s
 # @pytest.mark.parametrize('has_cache_seqlens', [True])
 @pytest.mark.parametrize("seqlen", [1, 4, 5])
 # @pytest.mark.parametrize('seqlen', [4])
-@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 6, 7, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize("dim", [2048, 2048 + 16, 4096])
 # @pytest.mark.parametrize("dim", [2048])
@@ -249,7 +249,7 @@ def test_causal_conv1d_update_with_batch_gather(dim, width, seqlen, has_cache_se
 # @pytest.mark.parametrize('has_cache_seqlens', [True])
 @pytest.mark.parametrize("seqlen", [1, 4, 5])
 # @pytest.mark.parametrize('seqlen', [4])
-@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 6, 7, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize("dim", [2048, 2048 + 16, 4096])
 # @pytest.mark.parametrize("dim", [2048])
@@ -356,7 +356,7 @@ def test_causal_conv1d_get_states(dim, itype):
 # @pytest.mark.parametrize("has_bias", [False, True])
 @pytest.mark.parametrize('has_bias', [True])
 # @pytest.mark.parametrize("width", [2, 3, 4])
-@pytest.mark.parametrize('width', [4, 5, 8])
+@pytest.mark.parametrize('width', [4, 5, 6, 7, 8])
 @pytest.mark.parametrize(
     # "seqlen", [8, 16, 32, 64, 128, 151, 256, 372, 512, 784, 1024, 1134, 2048, 4096]
     "seqlen", [2048]
@@ -412,7 +412,7 @@ def test_causal_conv1d_race_condition(seqlen, width, has_bias, silu_activation, 
 # @pytest.mark.parametrize('silu_activation', [False])
 @pytest.mark.parametrize("has_bias", [False, True])
 # @pytest.mark.parametrize('has_bias', [False])
-@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 6, 7, 8])
 # @pytest.mark.parametrize('width', [2])
 @pytest.mark.parametrize(
     "seqlen", [8, 16, 32, 64, 128, 151, 256, 372, 512, 784, 1024, 1134, 2048, 4096]
@@ -487,7 +487,7 @@ def test_causal_conv1d_varlen(dim, seqlen, width, has_bias, silu_activation, ity
 # @pytest.mark.parametrize('silu_activation', [True])
 @pytest.mark.parametrize("has_bias", [False, True])
 # @pytest.mark.parametrize('has_bias', [True])
-@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 6, 7, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize(
     "seqlen", [128, 256, 512, 1024]

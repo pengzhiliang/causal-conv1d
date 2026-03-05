@@ -295,6 +295,10 @@ void causal_conv1d_bwd_cuda(ConvParamsBwd &params, cudaStream_t stream) {
     } else if constexpr (sizeof(input_t) <= 2) {
         if (params.width == 5) {
             causal_conv1d_bwd_launch<128, 5, input_t, weight_t>(params, stream);
+        } else if (params.width == 6) {
+            causal_conv1d_bwd_launch<128, 6, input_t, weight_t>(params, stream);
+        } else if (params.width == 7) {
+            causal_conv1d_bwd_launch<128, 7, input_t, weight_t>(params, stream);
         } else if (params.width == 8) {
             causal_conv1d_bwd_launch<128, 8, input_t, weight_t>(params, stream);
         }
@@ -640,6 +644,10 @@ void causal_conv1d_channellast_bwd_cuda(ConvParamsBwd &params, cudaStream_t stre
     } else if constexpr (sizeof(input_t) <= 2) {
         if (params.width == 5) {
             causal_conv1d_channellast_bwd_launch<128, 5, input_t, weight_t>(params, stream);
+        } else if (params.width == 6) {
+            causal_conv1d_channellast_bwd_launch<128, 6, input_t, weight_t>(params, stream);
+        } else if (params.width == 7) {
+            causal_conv1d_channellast_bwd_launch<128, 7, input_t, weight_t>(params, stream);
         } else if (params.width == 8) {
             causal_conv1d_channellast_bwd_launch<128, 8, input_t, weight_t>(params, stream);
         }

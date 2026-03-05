@@ -42,7 +42,7 @@ def main():
     p.add_argument("--batch", type=int, nargs="+", default=[1, 4, 16])
     p.add_argument("--dim", type=int, nargs="+", default=[768, 2048, 4096])
     p.add_argument("--seqlen", type=int, nargs="+", default=[512, 2048, 8192])
-    p.add_argument("--width", type=int, default=4, choices=[2, 3, 4, 5, 8])
+    p.add_argument("--width", type=int, default=4, choices=[2, 3, 4, 5, 6, 7, 8])
     p.add_argument("--dtype", choices=["fp16", "bf16", "fp32"], default="bf16")
     p.add_argument("--activation", choices=["none", "silu"], default="silu")
     p.add_argument("--backward", action="store_true", help="Also benchmark backward pass")
