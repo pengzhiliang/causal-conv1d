@@ -59,7 +59,7 @@ def _set_torch_deterministic(enabled: bool) -> bool:
 # @pytest.mark.parametrize('silu_activation', [True])
 @pytest.mark.parametrize("has_bias", [False, True])
 # @pytest.mark.parametrize('has_bias', [True])
-@pytest.mark.parametrize("width", [2, 3, 4])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
 # @pytest.mark.parametrize('width', [3])
 @pytest.mark.parametrize(
     "seqlen", [1, 2, 8, 16, 32, 64, 128, 129, 130, 151, 256, 372, 512, 784, 1024, 1134, 2048, 4096]
@@ -69,6 +69,8 @@ def _set_torch_deterministic(enabled: bool) -> bool:
 @pytest.mark.parametrize('dim', [64, 4096 + 32])
 # @pytest.mark.parametrize('dim', [64])
 def test_causal_conv1d(dim, seqlen, width, has_bias, silu_activation, itype, channel_last, has_initial_states, return_final_states):
+    if width > 4 and itype == torch.float32:
+        pytest.skip("width > 4 only supported for fp16/bf16")
     if not channel_last and (has_initial_states or return_final_states):
         pytest.skip("Only channel_last support initial_states or return_final_states")
     device = "cuda"
@@ -147,11 +149,13 @@ def test_causal_conv1d(dim, seqlen, width, has_bias, silu_activation, itype, cha
 # @pytest.mark.parametrize('has_cache_seqlens', [True])
 @pytest.mark.parametrize("seqlen", [1, 4, 5])
 # @pytest.mark.parametrize('seqlen', [4])
-@pytest.mark.parametrize("width", [2, 3, 4])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize("dim", [2048, 2048 + 16, 4096])
 # @pytest.mark.parametrize("dim", [2048])
 def test_causal_conv1d_update(dim, width, seqlen, has_cache_seqlens, has_bias, silu_activation, itype):
+    if width > 4 and itype == torch.float32:
+        pytest.skip("width > 4 only supported for fp16/bf16")
     device = "cuda"
     rtol, atol = (3e-4, 1e-3) if itype == torch.float32 else (3e-3, 5e-3)
     if itype == torch.bfloat16:
@@ -192,11 +196,13 @@ def test_causal_conv1d_update(dim, width, seqlen, has_cache_seqlens, has_bias, s
 # @pytest.mark.parametrize('has_cache_seqlens', [True])
 @pytest.mark.parametrize("seqlen", [1, 4, 5])
 # @pytest.mark.parametrize('seqlen', [4])
-@pytest.mark.parametrize("width", [2, 3, 4])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize("dim", [2048, 2048 + 16, 4096])
 # @pytest.mark.parametrize("dim", [2048])
 def test_causal_conv1d_update_with_batch_gather(dim, width, seqlen, has_cache_seqlens, has_bias, silu_activation, itype):
+    if width > 4 and itype == torch.float32:
+        pytest.skip("width > 4 only supported for fp16/bf16")
     device = "cuda"
     rtol, atol = (3e-4, 1e-3) if itype == torch.float32 else (3e-3, 5e-3)
     if itype == torch.bfloat16:
@@ -243,11 +249,13 @@ def test_causal_conv1d_update_with_batch_gather(dim, width, seqlen, has_cache_se
 # @pytest.mark.parametrize('has_cache_seqlens', [True])
 @pytest.mark.parametrize("seqlen", [1, 4, 5])
 # @pytest.mark.parametrize('seqlen', [4])
-@pytest.mark.parametrize("width", [2, 3, 4])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize("dim", [2048, 2048 + 16, 4096])
 # @pytest.mark.parametrize("dim", [2048])
 def test_causal_conv1d_update_with_padding(dim, width, seqlen, has_cache_seqlens, has_bias, silu_activation, itype):
+    if width > 4 and itype == torch.float32:
+        pytest.skip("width > 4 only supported for fp16/bf16")
     device = "cuda"
     rtol, atol = (3e-4, 1e-3) if itype == torch.float32 else (3e-3, 5e-3)
     if itype == torch.bfloat16:
@@ -348,7 +356,7 @@ def test_causal_conv1d_get_states(dim, itype):
 # @pytest.mark.parametrize("has_bias", [False, True])
 @pytest.mark.parametrize('has_bias', [True])
 # @pytest.mark.parametrize("width", [2, 3, 4])
-@pytest.mark.parametrize('width', [4])
+@pytest.mark.parametrize('width', [4, 5, 8])
 @pytest.mark.parametrize(
     # "seqlen", [8, 16, 32, 64, 128, 151, 256, 372, 512, 784, 1024, 1134, 2048, 4096]
     "seqlen", [2048]
@@ -404,7 +412,7 @@ def test_causal_conv1d_race_condition(seqlen, width, has_bias, silu_activation, 
 # @pytest.mark.parametrize('silu_activation', [False])
 @pytest.mark.parametrize("has_bias", [False, True])
 # @pytest.mark.parametrize('has_bias', [False])
-@pytest.mark.parametrize("width", [2, 3, 4])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
 # @pytest.mark.parametrize('width', [2])
 @pytest.mark.parametrize(
     "seqlen", [8, 16, 32, 64, 128, 151, 256, 372, 512, 784, 1024, 1134, 2048, 4096]
@@ -414,6 +422,8 @@ def test_causal_conv1d_race_condition(seqlen, width, has_bias, silu_activation, 
 @pytest.mark.parametrize('dim', [64, 4096 + 32])
 # @pytest.mark.parametrize('dim', [64])
 def test_causal_conv1d_varlen(dim, seqlen, width, has_bias, silu_activation, itype):
+    if width > 4 and itype == torch.float32:
+        pytest.skip("width > 4 only supported for fp16/bf16")
     device = "cuda"
     rtol, atol = (3e-4, 1e-3) if itype == torch.float32 else (3e-3, 5e-3)
     if itype == torch.bfloat16:
@@ -477,7 +487,7 @@ def test_causal_conv1d_varlen(dim, seqlen, width, has_bias, silu_activation, ity
 # @pytest.mark.parametrize('silu_activation', [True])
 @pytest.mark.parametrize("has_bias", [False, True])
 # @pytest.mark.parametrize('has_bias', [True])
-@pytest.mark.parametrize("width", [2, 3, 4])
+@pytest.mark.parametrize("width", [2, 3, 4, 5, 8])
 # @pytest.mark.parametrize('width', [4])
 @pytest.mark.parametrize(
     "seqlen", [128, 256, 512, 1024]
@@ -486,6 +496,8 @@ def test_causal_conv1d_varlen(dim, seqlen, width, has_bias, silu_activation, ity
 @pytest.mark.parametrize('dim', [64, 4096 + 32])
 # @pytest.mark.parametrize('dim', [64])
 def test_causal_conv1d_varlen_padding(dim, seqlen, width, has_bias, silu_activation, itype):
+    if width > 4 and itype == torch.float32:
+        pytest.skip("width > 4 only supported for fp16/bf16")
     device = "cuda"
     rtol, atol = (3e-4, 1e-3) if itype == torch.float32 else (3e-3, 5e-3)
     if itype == torch.bfloat16:
@@ -497,7 +509,8 @@ def test_causal_conv1d_varlen_padding(dim, seqlen, width, has_bias, silu_activat
     max_seqlen = seqlen
 
     # Generate sequences of varying lengths for each batch item, some shorter than max_seqlen
-    true_seqlens = [torch.randint(max_seqlen // 2, max_seqlen + 1, (1,)).item() for _ in range(batch)]
+    # Use max_seqlen (exclusive upper bound) to guarantee at least 1 padding token
+    true_seqlens = [torch.randint(max_seqlen // 2, max_seqlen, (1,)).item() for _ in range(batch)]
 
     seqlens = []
     for b in range(batch):

@@ -2,7 +2,7 @@
 
 Features:
 - Support fp32, fp16, bf16.
-- Kernel size 2, 3, 4.
+- Kernel size 2, 3, 4, 5, 8 (kernel size 5 and 8 require fp16 or bf16).
 
 ## How to use
 
